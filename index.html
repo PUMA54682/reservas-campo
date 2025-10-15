@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Campo de Entrenamiento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #1e3c72;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert.success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .alert.error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        @media (max-width: 600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Reserva de Campo de Entrenamiento</h1>
+            <p>Sistema de Gestión de Instalaciones Militares</p>
+        </div>
+        
+        <div id="alert" class="alert"></div>
+        
+        <form id="reservaForm">
+            <div class="form-group">
+                <label for="nombre">Nombre Completo <span class="required">*</span></label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            
+            <div class="row">
+                <div class="form-group">
+                    <label for="rango">Rango <span class="required">*</span></label>
+                    <select id="rango" name="rango" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Soldado">Soldado</option>
+                        <option value="Cabo">Cabo</option>
+                        <option value="Sargento">Sargento</option>
+                        <option value="Suboficial">Suboficial</option>
+                        <option value="Teniente">Teniente</option>
+                        <option value="Capitán">Capitán</option>
+                        <option value="Mayor">Mayor</option>
+                        <option value="Comandante">Comandante</option>
+                        <option value="Coronel">Coronel</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="unidad">Unidad <span class="required">*</span></label>
+                    <input type="text" id="unidad" name="unidad" placeholder="Ej: Batallón 101" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="fecha">Fecha de Reserva <span class="required">*</span></label>
+                <input type="date" id="fecha" name="fecha" required>
+            </div>
+            
+            <div class="row">
+                <div class="form-group">
+                    <label for="hora_inicio">Hora Inicio <span class="required">*</span></label>
+                    <input type="time" id="hora_inicio" name="hora_inicio" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hora_fin">Hora Fin <span class="required">*</span></label>
+                    <input type="time" id="hora_fin" name="hora_fin" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="tipo_entrenamiento">Tipo de Entrenamiento <span class="required">*</span></label>
+                <select id="tipo_entrenamiento" name="tipo_entrenamiento" required>
+                    <option value="">Seleccione...</option>
+                    <option value="Tiro">Tiro</option>
+                    <option value="Táctico">Táctico</option>
+                    <option value="Físico">Físico</option>
+                    <option value="Maniobras">Maniobras</option>
+                    <option value="Combate">Combate</option>
+                    <option value="Supervivencia">Supervivencia</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="numero_personal">Número de Personal <span class="required">*</span></label>
+                <input type="number" id="numero_personal" name="numero_personal" min="1" placeholder="Ej: 25" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Correo Electrónico <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="ejemplo@militar.mil" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="telegram_id">ID de Telegram (opcional)</label>
+                <input type="text" id="telegram_id" name="telegram_id" placeholder="@usuario o ID numérico">
+            </div>
+            
+            <button type="submit">📋 Enviar Solicitud de Reserva</button>
+        </form>
+    </div>
+
+    <script>
+        // Establecer fecha mínima como hoy
+        const fechaInput = document.getElementById('fecha');
+        const today = new Date().toISOString().split('T')[0];
+        fechaInput.min = today;
+        
+        const form = document.getElementById('reservaForm');
+        const alertDiv = document.getElementById('alert');
+        
+        function showAlert(message, type) {
+            alertDiv.textContent = message;
+            alertDiv.className = `alert ${type}`;
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            // Validar que hora_fin sea mayor que hora_inicio
+            if (data.hora_inicio >= data.hora_fin) {
+                showAlert('La hora de fin debe ser posterior a la hora de inicio', 'error');
+                return;
+            }
+            
+            try {
+                // CAMBIA ESTA URL POR TU WEBHOOK DE N8N
+                const webhookUrl = 'https://joelpumaliaga.app.n8n.cloud/webhook/reserva-campo';
+                
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    showAlert('✅ Solicitud enviada correctamente. Recibirá confirmación por correo y Telegram.', 'success');
+                    form.reset();
+                } else {
+                    showAlert('❌ Error al enviar la solicitud. Intente nuevamente.', 'error');
+                }
+            } catch (error) {
+                showAlert('❌ Error de conexión. Verifique su conexión a internet.', 'error');
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
